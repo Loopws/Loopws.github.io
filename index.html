@@ -4,55 +4,439 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="msvalidate.01" content="0F78D707D6F770789E364FAFCD52F998">
-  <title>2048核基地（hjd2048）中文指南与文档导航</title>
-  <meta name="description" content="2048核基地（hjd2048）新手入门指南、最新地址打不开排查手册与威望米粒金币规则说明导航页。">
+  <title>2048核基地（hjd2048）中文指南、打不开排查与文档中心</title>
+  <meta name="description" content="2048核基地（hjd2048）中文新手入门指南与文档中心：涵盖老地址打不开排查、安卓Via浏览器方案、威望米粒金币换算规则、40威望/100威望侠客号与金币自动代充避坑说明。">
+  <link rel="canonical" href="https://loopws.github.io/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2048核基地（hjd2048）中文指南、打不开排查与文档中心">
+  <meta property="og:description" content="整理 hjd2048 访问排查、防走丢指南、威望米粒金币体系与成品号避坑手册。">
+  <meta property="og:url" content="https://loopws.github.io/">
+  <meta property="og:image" content="https://loopws.github.io/assets/banner-2048hao.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "2048核基地中文指南中心",
+        "url": "https://loopws.github.io/",
+        "inLanguage": "zh-CN",
+        "description": "2048核基地（hjd2048）中文新手教程、最新地址访问排查与威望米粒金币规则文档导航。"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2048核基地的威望、米粒、金币分别有什么用？1威望等于多少米粒？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "金币用于常规帖子与基础资源下载，可通过每日签到获得几百金币；威望代表账号等级与浏览搜索权限，每日签到仅可得1至2点；米粒是高级稀缺货币，无法直接签到获得，只能由威望按1威望兑换5米粒的比例换取。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "已经开启代理，为什么安卓手机还是打不开 hjd2048？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "多数安卓手机自带浏览器和部分国产浏览器内置了云端网址黑名单，即使网络连通也会拦截页面。建议更换轻便无拦截的 Via 浏览器（viayoo.com/zh-cn/）或 Chrome 国际版，再打开永久主域 hjd2048.com 或最新镜像地址。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "40威望正式会员号和100威望侠客号应该怎么选？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "新手尝鲜、轻度下载资源可选40威望正式会员账号（可换200米粒加2000金币），性价比高；高频找资源且希望解除搜索限制、解锁更高阶权限的用户，建议一步到位选择100威望侠客号（可换500米粒加6000金币）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2048金币自动代充安全吗？需要提供账号密码吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "正规自动代充服务无需提供登录密码，只需填写你的2048论坛用户名即可自动完成充值到账，安全快捷且不触碰账号密码权限。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
-    :root { color-scheme: light; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      max-width: 760px;
-      margin: 48px auto;
-      padding: 0 20px;
-      line-height: 1.75;
-      color: #1f2937;
-      background: #f9fafb;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .banner-link {
+      display: block;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .banner-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.14);
+    }
+    .banner-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      text-decoration: none;
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+    }
+    section {
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: 1.18rem;
+      margin: 0 0 14px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      line-height: 1.3;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
     .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 28px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    h1 { font-size: 1.5rem; margin: 0 0 12px; color: #111827; }
-    p { margin: 0 0 16px; color: #4b5563; }
-    ul { padding-left: 20px; margin: 0 0 20px; }
-    li { margin-bottom: 10px; }
-    a { color: #2563eb; text-decoration: none; font-weight: 500; }
-    a:hover { text-decoration: underline; }
-    .cta {
-      display: inline-block;
-      background: #2563eb;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 8px;
+    .card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .card-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1.03rem;
+      line-height: 1.4;
+    }
+    .card h3 a { color: var(--text); }
+    .card h3 a:hover { color: var(--primary); }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .card-more {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 0.88rem;
       font-weight: 600;
     }
-    .cta:hover { background: #1d4ed8; text-decoration: none; }
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+    details[open] summary::after { content: "-"; }
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .matrix {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .matrix-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.92rem;
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.84rem;
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 18px; }
+      .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>2048核基地（hjd2048）中文指南导航</h1>
-    <p>本页整理了 2048 核基地论坛（hjd2048）的新手入门教程、老地址打不开排查笔记与威望/米粒/金币规则文档。</p>
-    <ul>
-      <li><a href="https://loopws.github.io/2048-forum-guide/">2048核基地新手指南总览（GitHub Pages 文档站）</a></li>
-      <li><a href="https://loopws.github.io/2048-forum-guide/docs/access-guide.html">2048核基地最新地址打不开排查与防走丢手册</a></li>
-      <li><a href="https://github.com/Loopws/2048-forum-guide">GitHub 源码仓库（Loopws/2048-forum-guide）</a></li>
-    </ul>
-    <p>
-      <a class="cta" href="https://2048hao.com/?utm_source=github&utm_medium=pages-root">前往 2048hao.com（24小时自助发卡与完整攻略）</a>
-    </p>
-  </main>
+  <div class="container">
+    <header class="hero">
+      <span class="badge">hjd2048 中文文档索引 · 持续维护</span>
+      <h1>2048核基地（hjd2048）中文指南与文档中心</h1>
+      <p class="subtitle">
+        汇总 2048 论坛老地址打不开排查、安卓浏览器拦截解决方案、威望/米粒/金币换算规则与成品号选购避坑手册。
+      </p>
+      <a class="banner-link" href="https://2048hao.com/?utm_source=github&utm_medium=pages-root-banner" target="_blank" rel="noopener">
+        <img src="/assets/banner-2048hao.webp" alt="2048核基地米粒金币成品号与金币充值自助发卡平台 2048hao.com" width="1600" height="440">
+      </a>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://2048hao.com/?utm_source=github&utm_medium=pages-root-cta" target="_blank" rel="noopener">前往 2048hao.com（24小时自助发卡）</a>
+        <a class="btn btn-ghost" href="https://loopws.github.io/2048-forum-guide/docs/access-guide.html">老地址打不开排查</a>
+        <a class="btn btn-ghost" href="https://loopws.github.io/2048-forum-guide/">新手总览指南</a>
+      </div>
+    </header>
+
+    <section>
+      <h2 class="section-title">核心攻略与排查文档</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card-tag">站内文档 · L1 找路排查</span>
+          <h3><a href="https://loopws.github.io/2048-forum-guide/docs/access-guide.html">2048核基地最新地址打不开排查与防走丢手册</a></h3>
+          <p>30秒定位主域代理问题、安卓自带浏览器拦截（Via 浏览器实测方案）以及识别假冒钓鱼站要点。</p>
+          <a class="card-more" href="https://loopws.github.io/2048-forum-guide/docs/access-guide.html">阅读速查手册 &rarr;</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">站内文档 · L2 新手入门</span>
+          <h3><a href="https://loopws.github.io/2048-forum-guide/">2048核基地（hjd2048）新手指南与避坑总览</a></h3>
+          <p>全面拆解威望、米粒（1:5兑换）与金币体系，避开批量机刷黑号、找回风险与违规封号雷区。</p>
+          <a class="card-more" href="https://loopws.github.io/2048-forum-guide/">阅读入门总览 &rarr;</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">主站图文 · 完整实测版</span>
+          <h3><a href="https://2048hao.com/articles/2048-latest-address-access-guide?utm_source=github&utm_medium=pages-root-card" target="_blank" rel="noopener">2048核基地最新地址打不开怎么办？（含界面截图）</a></h3>
+          <p>包含真实论坛界面核对截图、安卓拦截界面对比、Via 浏览器实操说明与最新可用入口指引。</p>
+          <a class="card-more" href="https://2048hao.com/articles/2048-latest-address-access-guide?utm_source=github&utm_medium=pages-root-card" target="_blank" rel="noopener">查看完整图文 &rarr;</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">主站图文 · 账号选购</span>
+          <h3><a href="https://2048hao.com/articles/2048-mili-account-newbie-buying-guide?utm_source=github&utm_medium=pages-root-card" target="_blank" rel="noopener">2048论坛账号与米粒选购避坑指南</a></h3>
+          <p>对比自己签到养号时间成本与各档位成品号权限差异，帮新手选出最贴合自身需求的方案。</p>
+          <a class="card-more" href="https://2048hao.com/articles/2048-mili-account-newbie-buying-guide?utm_source=github&utm_medium=pages-root-card" target="_blank" rel="noopener">查看选购指南 &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">热门档位与自助服务速查</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>服务/规格</th>
+              <th>核心亮点与适用人群</th>
+              <th>直达入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>最新可用地址合集与永久回家方法</strong></td>
+              <td>三网直连方案、实测维护更新，解决老书签失效走丢</td>
+              <td><a href="https://2048hao.com/products/6af750ea3e5c21619a311600?utm_source=github&utm_medium=pages-root-sku" target="_blank" rel="noopener">查看详情</a></td>
+            </tr>
+            <tr>
+              <td><strong>40威望正式会员账号</strong></td>
+              <td>可换 200 米粒 + 2000 金币，纯人工老号，新手高性价比首选</td>
+              <td><a href="https://2048hao.com/products/67b49fed6b7ac36286a81bf9?utm_source=github&utm_medium=pages-root-sku" target="_blank" rel="noopener">查看详情</a></td>
+            </tr>
+            <tr>
+              <td><strong>100威望侠客号</strong></td>
+              <td>可换 500 米粒 + 6000 金币，解除搜索限制，长期玩家推荐</td>
+              <td><a href="https://2048hao.com/products/67b4a47e6b7ac36286a81c45?utm_source=github&utm_medium=pages-root-sku" target="_blank" rel="noopener">查看详情</a></td>
+            </tr>
+            <tr>
+              <td><strong>2600米粒 + 1.2W金币超高资产老号</strong></td>
+              <td>免去漫长签到积累，重度资源玩家一步到位</td>
+              <td><a href="https://2048hao.com/products/67b4a4106b7ac36286a81c3f?utm_source=github&utm_medium=pages-root-sku" target="_blank" rel="noopener">查看详情</a></td>
+            </tr>
+            <tr>
+              <td><strong>1W / 2W / 10W 金币自动代充</strong></td>
+              <td>无需密码，仅填论坛用户名自动到账，已有老号日常补给</td>
+              <td><a href="https://2048hao.com/products/68118e6ea7111cd7b1877ecb?utm_source=github&utm_medium=pages-root-sku" target="_blank" rel="noopener">查看详情</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">新手高频问题速查（FAQ）</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>2048核基地的威望、米粒、金币分别有什么用？1威望等于多少米粒？</summary>
+          <p>金币是日常流通货币，签到每天可得几百金币，用于常规帖子和基础下载；威望决定账号等级与搜索浏览权限，每天签到仅得 1~2 点；米粒属于稀缺高级货币，无法直接签到获得，只能按 1威望 = 5米粒 的规则由威望兑换。</p>
+        </details>
+        <details>
+          <summary>已经开启代理，为什么安卓手机还是打不开 hjd2048？</summary>
+          <p>绝大多数情况下是手机自带浏览器或部分国产浏览器内置了网址拦截黑名单。建议先换用轻便无广告的 Via 浏览器（官网 viayoo.com/zh-cn/）或 Chrome 国际版，再访问永久主域 hjd2048.com 或最新镜像入口。</p>
+        </details>
+        <details>
+          <summary>40威望正式会员号和 100威望侠客号应该怎么选？</summary>
+          <p>轻度体验、偶尔下载资源选 40威望正式会员号（可换 200 米粒 + 2000 金币）最划算；如果你经常按关键词搜历史资源，不想被新手搜索间隔和权限卡住，建议直接选 100威望侠客号（可换 500 米粒 + 6000 金币，搜索无限制）。</p>
+        </details>
+        <details>
+          <summary>2048金币自动代充安全吗？需要提供账号密码吗？</summary>
+          <p>完全不需要提供登录密码。在 2048hao.com 下单金币自动代充时，只需准确填写你的论坛用户名，系统即可自动完成入账，既安全又不影响账号独立性。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="matrix">
+      <h2 class="section-title">防走丢多平台文档备份</h2>
+      <div class="matrix-links">
+        <a href="https://2048hao.com/?utm_source=github&utm_medium=pages-root-footer" target="_blank" rel="noopener">官方自助发卡主站（2048hao.com）</a>
+        <a href="https://github.com/Loopws/2048-forum-guide" target="_blank" rel="noopener">GitHub 开源文档仓库</a>
+        <a href="https://sites.google.com/view/2048hejidi-jiaocheng/%E9%A6%96%E9%A1%B5" target="_blank" rel="noopener">Google Sites 避坑教程</a>
+        <a href="https://sites.google.com/view/2048hejidi-jiaocheng/latest-address-guide" target="_blank" rel="noopener">Google Sites 地址排查页</a>
+        <a href="https://www.youtube.com/@2048%E8%AE%BA%E5%9D%9B%E7%B1%B3%E7%B2%92%E9%87%91%E5%B8%81%E8%B4%A6%E5%8F%B7" target="_blank" rel="noopener">YouTube 视频教程频道</a>
+        <a href="https://x.com/2048buy" target="_blank" rel="noopener">X (Twitter) 实时动态</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>本页面仅提供论坛规则科普、访问排查说明与公开文档索引，建议加入浏览器书签以防走丢。</p>
+    </footer>
+  </div>
 </body>
 </html>
